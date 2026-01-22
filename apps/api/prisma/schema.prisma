@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Order {
+  id                     String      @id
+  customerEmail          String
+  shippingAddressLine1   String
+  shippingAddressLine2   String?
+  shippingAddressCity    String
+  shippingAddressPostalCode String
+  billingAddressLine1    String
+  billingAddressLine2    String?
+  billingAddressCity     String
+  billingAddressPostalCode String
+  amountToBill           Float
+  lines                  OrderLine[]
+}
+
+model OrderLine {
+  id            Int    @id @default(autoincrement())
+  orderId       String
+  productCode   String
+  quantityType  String
+  quantityValue Float
+  linePrice     Float
+  order         Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Product {
+  code  String @id
+  price Float
+}
+
+model AddressBlocklist {
+  postalCode String @id
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@functional-ddd/api",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "lint": "biome check .",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "tsx prisma/seed.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@effect/schema": "^0.75.5",
+    "@functional-ddd/domain": "workspace:*",
+    "@hono/node-server": "^1.19.9",
+    "@prisma/client": "^6.19.2",
+    "effect": "^3.19.14",
+    "hono": "^4.11.5"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.2",
+    "tsx": "^4.21.0"
+  }
+}

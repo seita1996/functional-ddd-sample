@@ -1,0 +1,9 @@
+node_modules
+.DS_Store
+.turbo
+pnpm-debug.log
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+apps/api/prisma/dev.db-shm
+apps/api/prisma/dev.db-wal
+dist
