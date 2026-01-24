@@ -1,5 +1,5 @@
-import { Effect } from "effect";
 import * as Schema from "@effect/schema/Schema";
+import { Effect } from "effect";
 import { PricingError, RemoteServiceError, ValidationError } from "./errors";
 import type {
   PricedOrder,
@@ -10,6 +10,12 @@ import type {
   ValidatedOrderLine,
 } from "./order";
 import {
+  CheckAddressExists,
+  CheckProductCodeExists,
+  CreateAcknowledgmentLetter,
+  GetProductPrice,
+} from "./services";
+import {
   Address,
   EmailAddress,
   OrderId,
@@ -17,12 +23,6 @@ import {
   Price,
   ProductCode,
 } from "./types";
-import {
-  CheckAddressExists,
-  CheckProductCodeExists,
-  CreateAcknowledgmentLetter,
-  GetProductPrice,
-} from "./services";
 
 export type OrderPlaced = {
   type: "OrderPlaced";

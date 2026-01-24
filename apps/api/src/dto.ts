@@ -1,20 +1,20 @@
-import { Effect } from "effect";
 import * as Schema from "@effect/schema/Schema";
-import type {
-  Order as PrismaOrder,
-  OrderLine as PrismaOrderLine,
-} from "@prisma/client";
 import {
   Address,
   EmailAddress,
   OrderId,
   OrderQuantity,
   Price,
-  ProductCode,
   type PricedOrder,
   type PricedOrderLine,
+  ProductCode,
   ValidationError,
 } from "@functional-ddd/domain";
+import type {
+  Order as PrismaOrder,
+  OrderLine as PrismaOrderLine,
+} from "@prisma/client";
+import { Effect } from "effect";
 
 const decodeWith = <S extends Schema.Schema.Any>(
   schema: S,

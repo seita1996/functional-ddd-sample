@@ -1,10 +1,6 @@
-import { Context, Effect } from "effect";
+import { Context, type Effect } from "effect";
+import type { PricingError, RemoteServiceError } from "./errors";
 import type { Address, Price, ProductCode } from "./types";
-import type {
-  RemoteServiceError,
-  PricingError,
-  ValidationError,
-} from "./errors";
 
 export type CheckAddressExistsService<R = never> = {
   check: (address: Address) => Effect.Effect<boolean, RemoteServiceError, R>;

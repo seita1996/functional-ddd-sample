@@ -1,17 +1,17 @@
-import { Hono } from "hono";
-import { serve } from "@hono/node-server";
-import { Effect } from "effect";
 import {
-  DomainError,
-  RemoteServiceError,
-  ValidationError,
+  type DomainError,
   PricingError,
   placeOrder,
+  RemoteServiceError,
   type UnvalidatedOrder,
+  ValidationError,
 } from "@functional-ddd/domain";
+import { serve } from "@hono/node-server";
+import { Effect } from "effect";
+import { Hono } from "hono";
+import { fromDomain } from "./dto";
 import { PrismaLayer, PrismaService } from "./prisma";
 import { DomainLayer } from "./services";
-import { fromDomain } from "./dto";
 
 const app = new Hono();
 

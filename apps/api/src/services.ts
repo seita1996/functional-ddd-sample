@@ -1,4 +1,3 @@
-import { Effect, Layer } from "effect";
 import {
   CheckAddressExists,
   CheckProductCodeExists,
@@ -7,6 +6,7 @@ import {
   PricingError,
   RemoteServiceError,
 } from "@functional-ddd/domain";
+import { Effect, Layer } from "effect";
 import { PrismaService } from "./prisma";
 
 const prismaFailure = (action: string, error: unknown) =>
