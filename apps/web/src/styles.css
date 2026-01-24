@@ -19,7 +19,8 @@ body {
   margin: 0;
   font-family: "Space Grotesk", "Segoe UI", sans-serif;
   color: var(--ink);
-  background: radial-gradient(circle at top left, #fff3e8, transparent 60%),
+  background:
+    radial-gradient(circle at top left, #fff3e8, transparent 60%),
     radial-gradient(circle at 20% 80%, #e9f0ff, transparent 55%), var(--sky);
 }
 

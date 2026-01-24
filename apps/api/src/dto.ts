@@ -1,6 +1,9 @@
 import { Effect } from "effect";
 import * as Schema from "@effect/schema/Schema";
-import type { Order as PrismaOrder, OrderLine as PrismaOrderLine } from "@prisma/client";
+import type {
+  Order as PrismaOrder,
+  OrderLine as PrismaOrderLine,
+} from "@prisma/client";
 import {
   Address,
   EmailAddress,
@@ -10,28 +13,28 @@ import {
   ProductCode,
   type PricedOrder,
   type PricedOrderLine,
-  ValidationError
+  ValidationError,
 } from "@functional-ddd/domain";
 
 const decodeWith = <S extends Schema.Schema.Any>(
   schema: S,
   input: unknown,
-  label: string
+  label: string,
 ) =>
   Schema.decodeUnknown(schema)(input).pipe(
     Effect.mapError(
       (error) =>
         new ValidationError({
-          message: `${label} is invalid: ${String(error)}`
-        })
-    )
+          message: `${label} is invalid: ${String(error)}`,
+        }),
+    ),
   ) as Effect.Effect<Schema.Schema.Type<S>, ValidationError>;
 
 export const toDomain = (order: PrismaOrder & { lines: PrismaOrderLine[] }) =>
   Effect.gen(function* (_) {
     const orderId = yield* _(decodeWith(OrderId, order.id, "orderId"));
     const customerEmail = yield* _(
-      decodeWith(EmailAddress, order.customerEmail, "customerEmail")
+      decodeWith(EmailAddress, order.customerEmail, "customerEmail"),
     );
     const shippingAddress = yield* _(
       decodeWith(
@@ -40,10 +43,10 @@ export const toDomain = (order: PrismaOrder & { lines: PrismaOrderLine[] }) =>
           line1: order.shippingAddressLine1,
           line2: order.shippingAddressLine2 ?? undefined,
           city: order.shippingAddressCity,
-          postalCode: order.shippingAddressPostalCode
+          postalCode: order.shippingAddressPostalCode,
         },
-        "shippingAddress"
-      )
+        "shippingAddress",
+      ),
     );
     const billingAddress = yield* _(
       decodeWith(
@@ -52,42 +55,42 @@ export const toDomain = (order: PrismaOrder & { lines: PrismaOrderLine[] }) =>
           line1: order.billingAddressLine1,
           line2: order.billingAddressLine2 ?? undefined,
           city: order.billingAddressCity,
-          postalCode: order.billingAddressPostalCode
+          postalCode: order.billingAddressPostalCode,
         },
-        "billingAddress"
-      )
+        "billingAddress",
+      ),
     );
     const amountToBill = yield* _(
-      decodeWith(Price, order.amountToBill, "amountToBill")
+      decodeWith(Price, order.amountToBill, "amountToBill"),
     );
 
     const lines = yield* _(
       Effect.forEach(order.lines, (line) =>
         Effect.gen(function* (_line) {
           const productCode = yield* _line(
-            decodeWith(ProductCode, line.productCode, "productCode")
+            decodeWith(ProductCode, line.productCode, "productCode"),
           );
           const quantity = yield* _line(
             decodeWith(
               OrderQuantity,
               {
                 type: line.quantityType,
-                value: line.quantityValue
+                value: line.quantityValue,
               },
-              "quantity"
-            )
+              "quantity",
+            ),
           );
           const linePrice = yield* _line(
-            decodeWith(Price, line.linePrice, "linePrice")
+            decodeWith(Price, line.linePrice, "linePrice"),
           );
           const pricedLine: PricedOrderLine = {
             productCode,
             quantity,
-            linePrice
+            linePrice,
           };
           return pricedLine;
-        })
-      )
+        }),
+      ),
     );
 
     const pricedOrder: PricedOrder = {
@@ -96,7 +99,7 @@ export const toDomain = (order: PrismaOrder & { lines: PrismaOrderLine[] }) =>
       shippingAddress,
       billingAddress,
       lines,
-      amountToBill
+      amountToBill,
     };
 
     return pricedOrder;
@@ -119,7 +122,7 @@ export const fromDomain = (order: PricedOrder) => ({
       productCode: line.productCode,
       quantityType: line.quantity.type,
       quantityValue: line.quantity.value,
-      linePrice: line.linePrice
-    }))
-  }
+      linePrice: line.linePrice,
+    })),
+  },
 });

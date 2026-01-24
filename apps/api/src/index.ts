@@ -7,7 +7,7 @@ import {
   ValidationError,
   PricingError,
   placeOrder,
-  type UnvalidatedOrder
+  type UnvalidatedOrder,
 } from "@functional-ddd/domain";
 import { PrismaLayer, PrismaService } from "./prisma";
 import { DomainLayer } from "./services";
@@ -28,26 +28,35 @@ app.post("/orders", async (c) => {
 
   try {
     const result = await Effect.runPromise(
-      program.pipe(Effect.provide(DomainLayer), Effect.provide(PrismaLayer))
+      program.pipe(Effect.provide(DomainLayer), Effect.provide(PrismaLayer)),
     );
 
     return c.json(
       {
         orderId: result.pricedOrder.orderId,
-        events: result.events
+        events: result.events,
       },
-      201
+      201,
     );
   } catch (error) {
     const domainError = error as DomainError;
     if (domainError instanceof ValidationError) {
-      return c.json({ error: domainError._tag, message: domainError.message }, 400);
+      return c.json(
+        { error: domainError._tag, message: domainError.message },
+        400,
+      );
     }
     if (domainError instanceof PricingError) {
-      return c.json({ error: domainError._tag, message: domainError.message }, 422);
+      return c.json(
+        { error: domainError._tag, message: domainError.message },
+        422,
+      );
     }
     if (domainError instanceof RemoteServiceError) {
-      return c.json({ error: domainError._tag, message: domainError.message }, 502);
+      return c.json(
+        { error: domainError._tag, message: domainError.message },
+        502,
+      );
     }
     return c.json({ error: "UnknownError" }, 500);
   }
@@ -55,7 +64,7 @@ app.post("/orders", async (c) => {
 
 serve({
   fetch: app.fetch,
-  port: 3000
+  port: 3000,
 });
 
 console.log("API server running on http://localhost:3000");

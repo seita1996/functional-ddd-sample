@@ -13,7 +13,8 @@ const router = createBrowserRouter([
             <span className="badge">Widgets Inc. Order Desk</span>
             <h1>受注の正しさを型で保証する、次世代ワークフロー。</h1>
             <p>
-              Validate → Price → Acknowledge → Event の流れをそのままUIに写した試作画面です。
+              Validate → Price → Acknowledge → Event
+              の流れをそのままUIに写した試作画面です。
             </p>
           </header>
           <div className="layout">
@@ -53,8 +54,8 @@ const router = createBrowserRouter([
           </div>
         </section>
       </main>
-    )
-  }
+    ),
+  },
 ]);
 
 const rootElement = document.getElementById("root");
@@ -65,5 +66,5 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <React.StrictMode>
     <RouterProvider router={router} />
-  </React.StrictMode>
+  </React.StrictMode>,
 );

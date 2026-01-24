@@ -1,6 +1,10 @@
 import { Context, Effect } from "effect";
 import type { Address, Price, ProductCode } from "./types";
-import type { RemoteServiceError, PricingError, ValidationError } from "./errors";
+import type {
+  RemoteServiceError,
+  PricingError,
+  ValidationError,
+} from "./errors";
 
 export type CheckAddressExistsService<R = never> = {
   check: (address: Address) => Effect.Effect<boolean, RemoteServiceError, R>;
@@ -12,17 +16,18 @@ export class CheckAddressExists extends Context.Tag("CheckAddressExists")<
 >() {}
 
 export type CheckProductCodeExistsService<R = never> = {
-  check: (productCode: ProductCode) => Effect.Effect<boolean, RemoteServiceError, R>;
+  check: (
+    productCode: ProductCode,
+  ) => Effect.Effect<boolean, RemoteServiceError, R>;
 };
 
-export class CheckProductCodeExists extends Context.Tag("CheckProductCodeExists")<
-  CheckProductCodeExists,
-  CheckProductCodeExistsService
->() {}
+export class CheckProductCodeExists extends Context.Tag(
+  "CheckProductCodeExists",
+)<CheckProductCodeExists, CheckProductCodeExistsService>() {}
 
 export type GetProductPriceService<R = never> = {
   get: (
-    productCode: ProductCode
+    productCode: ProductCode,
   ) => Effect.Effect<Price, PricingError | RemoteServiceError, R>;
 };
 
@@ -36,7 +41,7 @@ export type CreateAcknowledgmentLetterService<R = never> = {
 };
 
 export class CreateAcknowledgmentLetter extends Context.Tag(
-  "CreateAcknowledgmentLetter"
+  "CreateAcknowledgmentLetter",
 )<CreateAcknowledgmentLetter, CreateAcknowledgmentLetterService>() {}
 
 export type DomainDependencies =
@@ -45,5 +50,7 @@ export type DomainDependencies =
   | GetProductPrice
   | CreateAcknowledgmentLetter;
 
-export type ValidationDependencies = CheckAddressExists | CheckProductCodeExists;
+export type ValidationDependencies =
+  | CheckAddressExists
+  | CheckProductCodeExists;
 export type PricingDependencies = GetProductPrice;

@@ -6,20 +6,17 @@ const products = [
   { code: "W1234", price: 10 },
   { code: "W9999", price: 35 },
   { code: "G123", price: 5 },
-  { code: "G456", price: 12.5 }
+  { code: "G456", price: 12.5 },
 ];
 
-const blocklist = [
-  { postalCode: "0000" },
-  { postalCode: "9999" }
-];
+const blocklist = [{ postalCode: "0000" }, { postalCode: "9999" }];
 
 async function main() {
   for (const product of products) {
     await prisma.product.upsert({
       where: { code: product.code },
       update: { price: product.price },
-      create: product
+      create: product,
     });
   }
 
@@ -27,7 +24,7 @@ async function main() {
     await prisma.addressBlocklist.upsert({
       where: { postalCode: entry.postalCode },
       update: {},
-      create: entry
+      create: entry,
     });
   }
 }

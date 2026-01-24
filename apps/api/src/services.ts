@@ -5,13 +5,13 @@ import {
   CreateAcknowledgmentLetter,
   GetProductPrice,
   PricingError,
-  RemoteServiceError
+  RemoteServiceError,
 } from "@functional-ddd/domain";
 import { PrismaService } from "./prisma";
 
 const prismaFailure = (action: string, error: unknown) =>
   new RemoteServiceError({
-    message: `${action} failed: ${String(error)}`
+    message: `${action} failed: ${String(error)}`,
   });
 
 export const DomainLayer = Layer.mergeAll(
@@ -22,11 +22,11 @@ export const DomainLayer = Layer.mergeAll(
         Effect.tryPromise({
           try: () =>
             prisma.addressBlocklist.findUnique({
-              where: { postalCode: address.postalCode }
+              where: { postalCode: address.postalCode },
             }),
-          catch: (error) => prismaFailure("address lookup", error)
-        }).pipe(Effect.map((blocked) => blocked == null))
-    }))
+          catch: (error) => prismaFailure("address lookup", error),
+        }).pipe(Effect.map((blocked) => blocked == null)),
+    })),
   ),
   Layer.effect(
     CheckProductCodeExists,
@@ -35,11 +35,11 @@ export const DomainLayer = Layer.mergeAll(
         Effect.tryPromise({
           try: () =>
             prisma.product.findUnique({
-              where: { code: productCode }
+              where: { code: productCode },
             }),
-          catch: (error) => prismaFailure("product lookup", error)
-        }).pipe(Effect.map((product) => product != null))
-    }))
+          catch: (error) => prismaFailure("product lookup", error),
+        }).pipe(Effect.map((product) => product != null)),
+    })),
   ),
   Layer.effect(
     GetProductPrice,
@@ -48,26 +48,26 @@ export const DomainLayer = Layer.mergeAll(
         Effect.tryPromise({
           try: () =>
             prisma.product.findUnique({
-              where: { code: productCode }
+              where: { code: productCode },
             }),
-          catch: (error) => prismaFailure("price lookup", error)
+          catch: (error) => prismaFailure("price lookup", error),
         }).pipe(
           Effect.flatMap((product) =>
             product
               ? Effect.succeed(product.price)
               : Effect.fail(
                   new PricingError({
-                    message: `price not found for ${productCode}`
-                  })
-                )
-          )
-        )
-    }))
+                    message: `price not found for ${productCode}`,
+                  }),
+                ),
+          ),
+        ),
+    })),
   ),
   Layer.succeed(CreateAcknowledgmentLetter, {
     create: (orderId) =>
-      Effect.succeed(`Order ${orderId} received. Thank you for your purchase.`)
-  })
+      Effect.succeed(`Order ${orderId} received. Thank you for your purchase.`),
+  }),
 );
 
 export const remoteError = (message: string) =>

@@ -1,4 +1,11 @@
-import type { Address, EmailAddress, OrderId, OrderQuantity, Price, ProductCode } from "./types";
+import type {
+  Address,
+  EmailAddress,
+  OrderId,
+  OrderQuantity,
+  Price,
+  ProductCode,
+} from "./types";
 
 export type UnvalidatedOrderLine = {
   productCode: string;
